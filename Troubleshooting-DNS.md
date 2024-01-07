@@ -9,4 +9,9 @@ En exécutant la commande _ip a_, l'on peut voir que le client a belle est bien 
 ![Capture d'écran 2024-01-07 211253](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/54287397-5e3d-41bf-b709-32033526ff72)
 
 ## Détection des symptômes
-L'on peut donc en déduire que le problème ne vient pas du client mais bien avec une des machines serveurs. Vu que le client n'a pas accès à internet depuis son ordinateur, allons voir ce que cela donne sur les autres machines.
+L'on peut donc en déduire que le problème ne vient pas du client mais bien avec une des machines serveurs. Vu que le client n'a pas accès à internet depuis son ordinateur, allons voir ce que cela donne sur le résolveur charger de donné l'accès au web.
+
+**Résolveur**
+![pingS1](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/ba78675d-389c-4d38-8c1e-4a14916e8a0d)
+
+Oh ? Le résolveur arrive à accéder au site en question. Nous pouvons donc en déduire que le problème provient de la communication entre le résolveur et le client, bien sûr, des intermédiaire peuvent aussi être la cause du problème.
