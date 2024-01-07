@@ -20,3 +20,22 @@ Oh ? Le résolveur arrive à accéder au site en question. Nous pouvons donc en 
 Essayons de prendre une capture via à l'outil **Wireshark** des requêtes envoyé par le client, l'on se positionne entre le switch et le client et on va interroger le résolveur avec une adresse internet. On fait _dig @192.168.0.1 www.google.com_, regardons le résultat.
 
 ![Capture d'écran 2024-01-07 213213](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/b1c0dcc5-e274-4510-bedc-16486d6ad351)
+
+Et au niveau du Wireshark ?
+
+![Capture d'écran 2024-01-07 213254](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/d56e7bf6-03f4-4750-8de7-42572b59bdfe)
+
+## Description du problème
+Lorsque l'IP du résolveur est spécifié dans l'interrogation d'un nom de domaine, ce dernier arrive à le trouver. Le problème provient donc bien de la communication entre le résolveur et le client, la seul différence cette fois-ci et que nous savons que le problème provient d'un intermédiaire des deux machines.
+
+Le switch ne fait que relayer les informations, le SOA n'est pas utilisé dans le cas d'un nom de domaine externe, le seul suspect ne peut être que le serveur DHCP, d'ailleurs chargé d'affilié des informations sur le résolveur au client.
+
+Nous allons donc se rendre dans la configuration du serveur DHCP : 
+1. cd /etc/dhcp
+2. nano dhcpd.conf
+
+Le DHCP est chargé de donnée les informations concernant le résolveur. Une ligne dans cette configuration est manquante, il n'y a aucun serveur chargé des noms des domaines qui a été signalé part le DHCP.
+
+![Capture d'écran 2024-01-07 214251](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/f5553c5b-4b53-421c-8180-2224515b0959)
+
+
