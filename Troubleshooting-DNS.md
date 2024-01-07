@@ -58,6 +58,10 @@ Une fois les explications intérieur faites, relancer le processus **dhcpd** ave
 
 Maintenant sur le client, on relâche l'adresse IP précédente avec la commande _dhclient -r_ puis l'on en redemande une nouvelle avec la commande _dhclient_.
 
+![Capture d'écran 2024-01-07 215831](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/84ffb9c6-4024-4c35-8130-a115120e6848)
+
 Si nous essayons de ping une nouvelle fois le nom de domaine (par exemple ici www.google.com), l'on peut voir que maintenant la liaison entre le résolveur et le client a été rétablie.
 
-![Capture d'écran 2024-01-07 215831](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/84ffb9c6-4024-4c35-8130-a115120e6848)
+![Capture d'écran 2024-01-07 220139](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/e7650b9a-6c53-4946-900b-31770c6eb46d)
+
+# Situation 2
