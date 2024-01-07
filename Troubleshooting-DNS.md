@@ -69,7 +69,15 @@ Si nous essayons de ping une nouvelle fois le nom de domaine (par exemple ici ww
 ## Problème principale
 Testons une approche différente, ici, le client n'arrive pas à accéder à l'intranet du réseau dans lequel il ce trouve. Le SOA est chargé de donnée cette accès au client, donc nous allons ici tester si ce dernier arrive à accéder au serveur WEB interne.
 
-L'on se rend sur le serveur SOA et l'on va _ping_ l'adresse de domaine www.formation.lab (domaine interne du réseau).
+L'on se rend sur le serveur SOA et on va _ping_ l'adresse de domaine www.formation.lab (domaine interne du réseau).
 
 ![Capture d'écran 2024-01-07 222908](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/7f428873-96f1-426f-9ad8-cf3d26963788)
 
+Le SOA arrive à trouver le serveur et le nom de domaine en question. Le problème ne vient donc pas d'une communication avec le serveur web internet.
+On va maintenant essayer d'accéder au site depuis le client en utilisant deux commande particulière : 
+* ping www.formation.lab va nous permettre de voir une communication direct sans préciser le serveur SOA
+* dig @192.168.0.2 www.formation.lab qui va nous permettre de directement questionné le SOA
+
+![Capture d'écran 2024-01-07 223443](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/3c6a74c7-6125-4052-b6d9-7504b0cae122)
+
+![Capture d'écran 2024-01-07 223500](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/241e65e2-6596-47d7-b06b-1222bd1922f8)
