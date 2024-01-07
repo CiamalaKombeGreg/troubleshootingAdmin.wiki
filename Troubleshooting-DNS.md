@@ -30,7 +30,7 @@ Lorsque l'IP du résolveur est spécifié dans l'interrogation d'un nom de domai
 
 Le switch ne fait que relayer les informations, le SOA n'est pas utilisé dans le cas d'un nom de domaine externe, le seul suspect ne peut être que le serveur DHCP, d'ailleurs chargé d'affilié des informations sur le résolveur au client.
 
-Nous allons donc se rendre dans la configuration du serveur DHCP : 
+Nous allons donc se rendre dans la configuration du serveur DHCP et se servir de l'outil nano pour pouvoir la modifier si nécessaire : 
 1. cd /etc/dhcp
 2. nano dhcpd.conf
 
@@ -49,7 +49,7 @@ Faites la commande _top_ pour trouver le numéro du processus qu'il faudra donc 
 
 ![Capture d'écran 2024-01-07 214959](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/c2cf2495-1a5e-4305-acdd-d533970154aa)
 
-Le numéro du processus est ici **484**, nous faisons donc un _kill 484_. Sortez du top avec la combinaison _ctrl + c_.
+Le processus recherché ici est **dhcpd** et le numéro de ce dernier est donc **484**, nous faisons donc un _kill 484_. Sortez du top avec la combinaison _ctrl + c_.
 
 Refaites la commande _top_ et vérifier que le processus dhcpd n'est plus présent sur la liste.
 
@@ -105,3 +105,21 @@ Dans cette zone, nous allons y inclure les options nécessaires pour que le rés
 * Type en mode forward pour gérer les requêtes reçus par les clients et les renvoyé au forwardes
 * Les forwarders qui est l'IP de la machine chargé de gérer ces requêtes
 * Mode forward only pour ne faire que recevoir des requêtes à envoyé au forwarders
+
+N'oubliez pas de sauvegardé avec _ctrl + s_.
+
+Nous allons maintenant redémarrés le service du résolveur, tout d'abord en fermant le processus actuel, tapez la commande _ps -A_ pour repérer l'id d'un processus avec écrit **named**, son processus est ici en l'occurrence le 514.
+
+![Capture d'écran 2024-01-07 230329](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/2bc2f905-fd08-4013-b801-54da59ddedcc)
+
+Nous pouvons donc le finir avec la commande _kill 514_. Par la suite, nous le relançons avec la commande _named -g_.
+
+![Capture d'écran 2024-01-07 230538](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/6ab9b3e3-a9b7-4c3a-84ab-91083009ad50)
+
+![Capture d'écran 2024-01-07 230649](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/f760d2cb-ce3f-4b3a-9c2b-4203f73412a7)
+
+Quelque chose de similaire devrait vous être renvoyer après avoir fait la commande _named -g_.
+
+Vous pouvez ping l'adresse "www.formation.lab" avec l'outil ping et observer son retour.
+
+![Capture d'écran 2024-01-07 230804](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/42858d14-bee3-4620-84be-252f1cfa9db8)
