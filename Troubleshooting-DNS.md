@@ -9,4 +9,4 @@ En exécutant la commande _ip a_, l'on peut voir que le client a belle est bien 
 ![Capture d'écran 2024-01-07 211253](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/54287397-5e3d-41bf-b709-32033526ff72)
 
 ## Détection des symptômes
-L'on peut donc en déduire que le problème ne vient pas du client mais bien avec une des machines serveurs.
+L'on peut donc en déduire que le problème ne vient pas du client mais bien avec une des machines serveurs. Vu que le client n'a pas accès à internet depuis son ordinateur, allons voir ce que cela donne sur les autres machines.
