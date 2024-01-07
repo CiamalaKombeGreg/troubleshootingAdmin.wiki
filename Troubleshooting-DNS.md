@@ -66,7 +66,7 @@ Si nous essayons de ping une nouvelle fois le nom de domaine (par exemple ici ww
 ![Capture d'écran 2024-01-07 220139](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/e7650b9a-6c53-4946-900b-31770c6eb46d)
 
 # Situation 2
-## Problème principale
+## Detection des symptômes
 Testons une approche différente, ici, le client n'arrive pas à accéder à l'intranet du réseau dans lequel il ce trouve. Le SOA est chargé de donnée cette accès au client, donc nous allons ici tester si ce dernier arrive à accéder au serveur WEB interne.
 
 L'on se rend sur le serveur SOA et on va _ping_ l'adresse de domaine www.formation.lab (domaine interne du réseau).
@@ -81,3 +81,27 @@ On va maintenant essayer d'accéder au site depuis le client en utilisant deux c
 ![Capture d'écran 2024-01-07 223443](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/3c6a74c7-6125-4052-b6d9-7504b0cae122)
 
 ![Capture d'écran 2024-01-07 223500](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/241e65e2-6596-47d7-b06b-1222bd1922f8)
+
+Sur la première capture, le client n'a donc pas ne reçois pas de retour du serveur en question, mais la seconde nous démontre bien qu'il y a accès depuis le SOA en lui précisant. Il y a des retours pour le SOA mais aucuns pour le client.
+
+Nous pouvons essayé d'aller observer la liaison avec le SOA depuis le résolveur, ce dernier arrive à donner l'accès à internet pour le client.
+1. Nous allons sur le terminal du résolveur
+2. cd /etc/bind
+3. nano named.conf
+
+En analysant le fichier, peut-être trouverons nous la solution ?
+
+##Description du problème
+En observant le fichier de configuration du résolveur, l'on s'aperçoit qu'il n'y a aucune configuration concernant la zone "formation.lab", tous cela explique que le client qui arrive pourtant à trouver le site depuis le SOA n'y arrive plus une fois que ce dernier dois passer par le résolveur qui était sensé le renvoyé vers le SOA.
+
+![Capture d'écran 2024-01-07 225007](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/acd3efd8-f1e8-48f6-a424-5f5820a7feca)
+
+##Résolution du problème
+Pour résoudre ce problème, il nous faudra rajouter ces configurations manquante. En suivant la même structure que les autres zones déjà inclus, nous allons rajouter une zone "formation.lab".
+
+![Capture d'écran 2024-01-07 225158](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/ceec6a60-cf7c-4ae6-ba97-2c5f559c5653)
+
+Dans cette zone, nous allons y inclure les options nécessaires pour que le résolveur puisse renvoyé le client au SOA, notamment : 
+* Type en mode forward pour gérer les requêtes reçus par les clients et les renvoyé au forwardes
+* Les forwarders qui est l'IP de la machine chargé de gérer ces requêtes
+* Mode forward only pour ne faire que recevoir des requêtes à envoyé au forwarders
