@@ -40,6 +40,7 @@ Le DHCP est chargé de donnée les informations concernant le résolveur. Une li
 
 ## Résolution du problème
 Pour résoudre ce problème, nous aurons besoin de rajouté la ligne manquante à cette configuration, ici l'adresse IP du serveur de nom de domaines.
+N'oubliez pas de sauvegarder le changement du fichier (_ctrl + s_).
 
 ![Capture d'écran 2024-01-07 214617](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/a45f78cf-2462-4ecf-9c00-010a831a1134)
 
@@ -65,3 +66,10 @@ Si nous essayons de ping une nouvelle fois le nom de domaine (par exemple ici ww
 ![Capture d'écran 2024-01-07 220139](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/e7650b9a-6c53-4946-900b-31770c6eb46d)
 
 # Situation 2
+## Problème principale
+Testons une approche différente, ici, le client n'arrive pas à accéder à l'intranet du réseau dans lequel il ce trouve. Le SOA est chargé de donnée cette accès au client, donc nous allons ici tester si ce dernier arrive à accéder au serveur WEB interne.
+
+L'on se rend sur le serveur SOA et l'on va _ping_ l'adresse de domaine www.formation.lab (domaine interne du réseau).
+
+![Capture d'écran 2024-01-07 222908](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/7f428873-96f1-426f-9ad8-cf3d26963788)
+
