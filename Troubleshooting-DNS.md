@@ -45,3 +45,8 @@ Pour résoudre ce problème, nous aurons besoin de rajouté la ligne manquante �
 
 Nous devons maintenant redémarrer le DHCP pour mettre à jour les informations, puis faire de même en redemandant une adresse IP depuis le client.
 Faites la commande _top_ pour trouver le numéro du processus qu'il faudra donc éteindre en utilisant la commande _kill_.
+
+![Capture d'écran 2024-01-07 214959](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/c2cf2495-1a5e-4305-acdd-d533970154aa)
+
+Le numéro du processus est ici **484**, nous faisons donc un _kill 484_. Sortez du top avec la combinaison _ctrl + c_.
+
