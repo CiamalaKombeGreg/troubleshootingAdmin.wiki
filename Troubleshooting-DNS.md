@@ -50,3 +50,10 @@ Faites la commande _top_ pour trouver le numéro du processus qu'il faudra donc 
 
 Le numéro du processus est ici **484**, nous faisons donc un _kill 484_. Sortez du top avec la combinaison _ctrl + c_.
 
+Relancer le top et vérifier que le processus dhcpd n'est plus présent sur la liste.
+
+Une fois les explications intérieur faites, relancer le processus **dhcpd** avec la commande _dhcpd -cf /etc/dhcp/dhcpd.conf_.
+
+![Capture d'écran 2024-01-07 215355](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/69794213-3534-49d3-a375-20f0b61eb1e1)
+
+
