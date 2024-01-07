@@ -13,6 +13,6 @@ L'on peut donc en déduire que le problème ne vient pas du client mais bien ave
 
 **Résolveur**
 
-![pingS1](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/ba78675d-389c-4d38-8c1e-4a14916e8a0d)
+![Capture d'écran 2024-01-07 211754](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/5aadb6b4-ba96-4d2f-b3e5-9367b353a35c)
 
 Oh ? Le résolveur arrive à accéder au site en question. Nous pouvons donc en déduire que le problème provient de la communication entre le résolveur et le client, bien sûr, des intermédiaire peuvent aussi être la cause du problème.
