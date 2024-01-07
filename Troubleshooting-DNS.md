@@ -38,4 +38,10 @@ Le DHCP est chargé de donnée les informations concernant le résolveur. Une li
 
 ![Capture d'écran 2024-01-07 214251](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/f5553c5b-4b53-421c-8180-2224515b0959)
 
+## Résolution du problème
+Pour résoudre ce problème, nous aurons besoin de rajouté la ligne manquante à cette configuration, ici l'adresse IP du serveur de nom de domaines.
 
+![Capture d'écran 2024-01-07 214617](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/a45f78cf-2462-4ecf-9c00-010a831a1134)
+
+Nous devons maintenant redémarrer le DHCP pour mettre à jour les informations, puis faire de même en redemandant une adresse IP depuis le client.
+Faites la commande _top_ pour trouver le numéro du processus qu'il faudra donc éteindre en utilisant la commande _kill_.
