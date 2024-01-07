@@ -7,3 +7,6 @@ Nous essayons de ping une adresse sur internet, l'on s'aperçoit qu'il y a un pr
 En exécutant la commande _ip a_, l'on peut voir que le client a belle est bien une adresse en DHCP. Ce dernier est belle est bien connecté au réseau interne.
 
 ![Capture d'écran 2024-01-07 211253](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/54287397-5e3d-41bf-b709-32033526ff72)
+
+## Détection des symptômes
+L'on peut donc en déduire que le problème ne vient pas du client mais bien avec une des machines serveurs.
