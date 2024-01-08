@@ -1,3 +1,8 @@
+Nom : `Ciamala Kombe`
+Prénom : `Mukendi Greg`
+Classe : `2TL1`
+Date : `03/01/2024`
+
 # Situation 1
 ## Problème principale
 Nous essayons de ping une adresse sur internet, l'on s'aperçoit qu'il y a un problème au niveau de la résolution du nom de domaine.
