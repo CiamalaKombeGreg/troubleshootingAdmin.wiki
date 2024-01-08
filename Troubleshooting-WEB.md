@@ -55,4 +55,12 @@ Si on ressaie de demander la page au serveur apache, nous recevons maintenant un
 
 ![Image5](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/35921861-e0a2-4ba4-b7d9-8a37d4a1a900)
 
+En utilisant Wireshark, on peut voir que les retours sont très différent.
+
+![Capture d'écran 2024-01-08 105717](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/c13305ef-5cea-485a-8c94-ad1d49a14d20)
+
+Nous avons ici un retour HTTP nous confirmant avec le code status 200 que la requête à bien été réussite.
+
+![Capture d'écran 2024-01-08 105750](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/911e3e03-b37e-4e22-9842-9a1e35287ba3)
+
 # Situation 2
