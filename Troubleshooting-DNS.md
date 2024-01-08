@@ -91,12 +91,12 @@ Nous pouvons essayé d'aller observer la liaison avec le SOA depuis le résolveu
 
 En analysant le fichier, peut-être trouverons nous la solution ?
 
-##Description du problème
+## Description du problème
 En observant le fichier de configuration du résolveur, l'on s'aperçoit qu'il n'y a aucune configuration concernant la zone "formation.lab", tous cela explique que le client qui arrive pourtant à trouver le site depuis le SOA n'y arrive plus une fois que ce dernier dois passer par le résolveur qui était sensé le renvoyé vers le SOA.
 
 ![Capture d'écran 2024-01-07 225007](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/acd3efd8-f1e8-48f6-a424-5f5820a7feca)
 
-##Résolution du problème
+## Résolution du problème
 Pour résoudre ce problème, il nous faudra rajouter ces configurations manquante. En suivant la même structure que les autres zones déjà inclus, nous allons rajouter une zone "formation.lab".
 
 ![Capture d'écran 2024-01-07 225158](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/ceec6a60-cf7c-4ae6-ba97-2c5f559c5653)
