@@ -125,7 +125,7 @@ Vous pouvez ping l'adresse "www.formation.lab" avec l'outil ping et observer son
 ![Capture d'écran 2024-01-07 230804](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/42858d14-bee3-4620-84be-252f1cfa9db8)
 
 # Situation 3
-##Détection des symptômes
+## Détection des symptômes
 Nous allons d'abord tester les résolutions vers internet puis vers intranet. Depuis le client, on fait un _ping www.google.com_ puis _ping www.formation.lab_.
 
 ![Capture d'écran 2024-01-08 091713](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/53a43981-5ef4-4d28-bdd8-c3799ef2e815)
