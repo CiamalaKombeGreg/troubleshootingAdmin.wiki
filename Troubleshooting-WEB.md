@@ -64,3 +64,58 @@ Nous avons ici un retour HTTP nous confirmant avec le code status 200 que la req
 ![Capture d'écran 2024-01-08 105750](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/911e3e03-b37e-4e22-9842-9a1e35287ba3)
 
 # Situation 2
+## Détection des symptômes
+Le client n'a ici plus accès à la page www.formation.lab en utilisant la commande _link_. De ce qu'il nous est dit, ce dernier arrive toutefois à accéder à la page en précisant le chemin vers le fichier.
+
+Résultat après avoir fait la commande _links http://www.formation.lab_.
+
+![Capture d'écran 2024-01-08 181747](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/7b99563b-3a3f-4463-a60d-762e0ae1111f)
+
+Résultat après avoir fait la commande _links http://www.formation.lab/index.html_.
+
+![Capture d'écran 2024-01-08 181716](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/affd6046-5e4c-4d94-923e-285db3083500)
+
+Le client arrive a communiqué avec le serveur apache, mais ce dernier n'a pas l'air de renvoyer la page demandé si aucun chemin n'est mentionné. Si nous essayons de regarder la liaison entre le serveur web et le switch, utilisons Wireshark pour capturer ce qu'il ci passe. Nous essayons ici d'identifier les retours du premier screenshot (celui sans retour).
+
+![Capture d'écran 2024-01-08 105717](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/26e1757d-3ebf-4176-ab6c-3f0fc95f8bd9)
+
+On peut voir ici que le client (192.168.0.17) arrive à communiquer avec le serveur apache, les demandes du client sont bien pris en compte par le serveur web, mais en regardant de plus près, on se rend compte qu'il y a un problème avec le retour du serveur web.
+
+![Capture d'écran 2024-01-08 182549](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/791ab59c-484a-4675-969a-5059e8e82e24)
+
+La première trame nous montre que le client utilise un "GET" pour demandé des ressource au serveur, ce dernier le lui répond en utilisant le Flag **ACK** ce qui signifie qu'il a accepté la demande du client. La dernière trame nous montre que le problème provient de la ressource elle même, elle n'existe tout simplement pas pour le serveur apache.
+
+## Description du problème
+On le sait, le fichier est belle est bien accessible si le chemin vers ce dernier est précisé. On peut essayer d'analyser le fichier log d'error du serveur apache pour y trouver plus de détail, depuis la directory par défaut : 
+1. cd /var/log/apache2
+2. On utilise la commande cat pour afficher le contenu du fichier error.log (_cat error.log_)
+
+![Capture d'écran 2024-01-08 183713](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/d1f89d8c-b8d8-48d3-b714-cee491271bb2)
+
+On observe les dernières lignes, le serveur essaie de renvoyé un fichier qui n'a pas d'indication. Lorsque le client demande une ressource sans préciser le chemin, ce dernier demande en quelque sorte l'index du répertoire, le serveur est sensé avoir une liste de fichier qui doivent être renvoyé dans ce cas précis, mais on dirait que cette liste n'existe pas.
+
+## Résolution du problème
+Nous allons devoir rajouté cette liste, où plutôt le fichier à renvoyer. On se rend donc dans le fichier de configuration du serveur apache.
+1. Vous pouvez utilisez _cd /_ pour revenir au point de départ (_cd .._ en cas problème)
+2. cd /etc/apache2/
+3. _nano apache2.conf_ pour rentrer dans le fichier
+
+![Capture d'écran 2024-01-08 184646](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/196cdfbe-aa21-47a2-b196-20a5d625a757)
+
+L'option `DirectoryIndex` permet de spécifier un fichier à aller cherché lorsque le serveur reçoit une demande d'index de la part d'une source externe.
+Nous allons donc rajoutez la ligne DirectoryIndex index.html au fichier de configuration, pourquoi index.html; le répertoire par défaut est déjà actif sur la directory **/var/www/html** (qui était le chemin que nous avions observer dans le fichier d'erreur).
+
+![Capture d'écran 2024-01-08 184738](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/1a479fc4-c6d3-4184-b797-7b2f70e3aca2)
+
+N'oubliez pas de sauvegarder vos modifications avec la combinaison _ctrl + s_. Nous allons maintenant redémarrer notre service pour voir le résultat.
+1. Utilisez _ps -A_ ou _top_ pour retrouver l'id du processus à stopper. Ici en l'occurrence, l'id 866.
+2. la commande kill permet de finir un processus actif, faites la commande _kill <processus>_ (ici _kill 866_)
+3. Relancer le service via à la commande _apache2ctl start_
+
+![Capture d'écran 2024-01-08 185416](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/4eb6b043-472d-40b3-8b73-7bfbcc7599d9)
+
+Nous pouvons maintenant ressayer de demander nos ressource depuis le client.
+
+![Capture d'écran 2024-01-08 185513](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/6324a98d-8fa0-4266-8116-4c6696dd1dad)
+
+Voici donc le retour de links **http://www.formation.lab**.
