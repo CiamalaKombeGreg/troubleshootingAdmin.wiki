@@ -138,10 +138,41 @@ Néanmoins, la résolution du domaine interne ne fonctionne pas.
 
 Nous pouvons donc essayer de ping le nom de domaine "www.formation.lab" et utiliser l'outil Wireshark pour identifier les trames d'envoie et de retours du résolveur, nous trouverons ici peut-être une explication sur ce qu'il ce passe.
 
-On se positionne sur la liaison entre le switch et le client et on allume Wireshark en lançant une capture.
+On se positionne sur la liaison entre le switch et le résolveur et on allume Wireshark en lançant une capture.
 
-![Capture d'écran 2024-01-08 092317](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/028a2041-fb1c-485b-bdf2-44fb0b7f5fa6)
+![Capture d'écran 2024-01-08 092317](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/efa2d1a8-7e9b-4d3b-a7cc-231e47ad7b86)
 
-D'après les infos des trames de retours, le résolveur ne reçoit aucun retour de la part du serveur chargé de l'intranet de l'entreprise.
-Si on regarde plus en profondeur dans la trame.
+Ces trames nous permettent d'établir une liste de confirmations par rapport au possible problème.
+1. Le résolveur reçoit belle et bien la demande du client (IP 192.168.0.10) et établit la connexion avec le SOA
+2. Il y a des échanges entre le résolveur (IP 192.168.0.1) et le SOA (IP 192.168.0.2), le résolveur sait que ce nom de domaine est accessible depuis le SOA
+3. Les retours du SOA montre qu'il n'a pas connaissance de ce nom de domaine en particulier
 
+On peut donc assumer que le problème ne vient pas du résolveur ni du client, mais du SOA dans ce cas. Nous pouvons nous rendre dans le dossier des configurations du SOA : 
+* cd /etc/bind
+
+Nous pouvons utiliser l'outil nano pour modifier et analyser le contenu des fichiers de configuration, regardons par exemple le fichier charger de la gestion des zones. Tapez _nano named.conf_.
+
+![Capture d'écran 2024-01-08 094725](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/8c1e753c-5c18-4828-a41c-1fa069d02530)
+
+Les zones ont l'air d'être bien établit, le problème n'a pas l'air de venir de ce fichier. _Ctrl + x_, maintenant essayons d'aller voir dans le fichier "formation.lab".
+
+## Description du problème
+![Capture d'écran 2024-01-08 095000](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/8c6c4e46-77d6-440c-a758-8d1c3ff3c1d5)
+
+Même si le fichier a à première vu l'air d'être en bonne état, en comparant certaines lignes et entre le fichier de "named.conf" et "formation.lab", on peut remarquer qu'il y a une erreur au niveau de l'encodage, les FQDN sont mal écrites dans le fichier; il manque un point à la fin de chaque serveur de nom.
+
+Sans FQDN, il est normale que le SOA n'a aucun informations concernant ce nom de domaine. L'écriture correcte devrait être "soa.formation.lab.", le point manquant à la fin provoque une erreur dans la recherche du nom de domaine qui ne correspond donc pas.
+
+## Résolution du problème
+![Capture d'écran 2024-01-08 095847](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/2e2660e0-7c33-4972-9ef0-0673252ed219)
+
+Pour résoudre le problème, il nous faut rajouter ce point à la fin de chaque nom d'hôte. Nous pouvons par la suite sauvegardé le fichier (_ctrl + s_) puis relancer le service : 
+1. utilisez l'outil _top_ pour afficher les processus actifs, recherché le numéro du processus appelé "named".
+2. tuez le processus en question avec la commande kill (pour nous ici, c'est _kill 515_)
+3 relancez le service avec la commande _named -g_
+
+![Capture d'écran 2024-01-08 100255](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/481b6c4b-b2ef-419e-aa49-5e88aed62b33)
+
+Nous pouvons revenir sur le client et tester avec un ping le nom de domaine.
+
+![Capture d'écran 2024-01-08 100341](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/7c350832-f9d8-4ab2-a30c-e921d3cb9ff6)
