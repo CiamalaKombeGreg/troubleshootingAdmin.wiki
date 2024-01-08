@@ -123,3 +123,25 @@ Quelque chose de similaire devrait vous être renvoyer après avoir fait la comm
 Vous pouvez ping l'adresse "www.formation.lab" avec l'outil ping et observer son retour.
 
 ![Capture d'écran 2024-01-07 230804](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/42858d14-bee3-4620-84be-252f1cfa9db8)
+
+# Situation 3
+##Détection des symptômes
+Nous allons d'abord tester les résolutions vers internet puis vers intranet. Depuis le client, on fait un _ping www.google.com_ puis _ping www.formation.lab_.
+
+![Capture d'écran 2024-01-08 091713](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/53a43981-5ef4-4d28-bdd8-c3799ef2e815)
+
+On peut voir ici que la résolution vers l'Internet fonctionne.
+
+![Capture d'écran 2024-01-08 091651](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/57774514-d702-4082-ad94-a8ab3ec01466)
+
+Néanmoins, la résolution du domaine interne ne fonctionne pas.
+
+Nous pouvons donc essayer de ping le nom de domaine "www.formation.lab" et utiliser l'outil Wireshark pour identifier les trames d'envoie et de retours du résolveur, nous trouverons ici peut-être une explication sur ce qu'il ce passe.
+
+On se positionne sur la liaison entre le switch et le client et on allume Wireshark en lançant une capture.
+
+![Capture d'écran 2024-01-08 092317](https://github.com/CiamalaKombeGreg/troubleshootingAdmin/assets/92528653/028a2041-fb1c-485b-bdf2-44fb0b7f5fa6)
+
+D'après les infos des trames de retours, le résolveur ne reçoit aucun retour de la part du serveur chargé de l'intranet de l'entreprise.
+Si on regarde plus en profondeur dans la trame.
+
